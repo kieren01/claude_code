@@ -9,11 +9,12 @@ INPUT.json:
 {
   "end": "2026-12-17",
   "windows": {
-    "28d": [{"id": "1202...", "name": "V146_1-3 Adv3 - Copy", "spend": 49118.13, "value": 81754.18}, ...],
+    "28d": [{"id": "1202...", "name": "V146_1-3 Adv3 - Copy", "spend": 49118.13, "value": 81754.18, "purchases": 1290}, ...],
     "14d": [...],
     "7d":  [...]
   }
 }
+"purchases" is the purchase count (omni_purchase); CPA = spend / purchases.
 Each list must be the top ads by amount spent, highest first (the order is the rank).
 """
 import csv, json, sys, datetime as dt
@@ -57,6 +58,7 @@ def build(inp, outp):
             rows.append({
                 "ad_id": a["id"], "ad": a["name"], "short": short[a["name"]], "window": w, "rank": i,
                 "spend": round(float(a["spend"]), 2), "value": round(float(a.get("value") or 0), 2),
+                "purchases": int(a.get("purchases") or 0),
                 "start": rng[w]["since"], "end": rng[w]["until"],
             })
     with open(outp, "w", newline="") as f:
