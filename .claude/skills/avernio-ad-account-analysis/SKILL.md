@@ -126,15 +126,21 @@ awareness level with `level`, `format`, `hook`, `basis`, `confidence`.
    `fields: ["effective_object_story_id","page_id","video_id"]`. `effective_object_story_id`
    is `<page_id>_<post_id>`. Add an entry for each ad with `awareness: "Not classified"` and
    `level: null`, unless step 3 classifies it.
-3. Awareness levels, in Kieren's terms (unaware → cause aware → alternatives aware →
-   product aware → most aware), come from what the ad **opens with**: the video's first lines.
-   Every ad shares the same primary text, so the copy can't tell them apart. If the Gethookd
-   connector works, read each new ad's transcript there, then set `awareness` to one of
-   `Unaware` (1), `Cause aware` (2), `Alternatives aware` (3), `Product aware` (4),
-   `Most aware (offer)` (5), with `level`, `format`, `hook` (its opening line, quoted),
+3. Awareness levels, in Kieren's terms (unaware → symptom aware → cause aware →
+   alternatives aware → product aware → most aware), come from what the ad **opens with**:
+   the video's first lines. Every ad shares the same primary text, so the copy can't tell them
+   apart. If the Gethookd connector works, read each new ad's transcript there, then set
+   `awareness` to one of `Unaware` (1), `Symptom aware` (2), `Cause aware` (3),
+   `Alternatives aware` (4), `Product aware` (5), `Most aware (offer)` (6) (the dashboard's
+   `awLevels` list uses these exact names in this order), with `level`, `format`, `hook` (its opening line, quoted),
    `basis` (one sentence on why) and `confidence` (High, Medium or Low). If Gethookd is not
    connected, leave them "Not classified" and say so in the report; never guess a level from
    the ad name alone.
+   **Kieren's own calls win.** An entry with `"set_by": "Kieren"` was set by Kieren (V154
+   Unaware, V66 Most aware (offer), V107 Symptom aware, V25_6 - adv3 Product aware, on
+   22 Dec 2026): never change its level. When Kieren gives a level in chat, write it the same
+   way: `awareness`, `level`, `set_by: "Kieren"`, `confidence: "Confirmed by Kieren"`, and
+   `basis: "Set by Kieren on <date> (was <old level>)."`.
 4. `upload_asset` the updated `avernio/creatives.json` (name it `creatives.json`), then
    `db_write` an `update` of `datasets/creatives` (with `ifVersion` from `db_get`) setting
    `source.url` to the new url and `updated` to `{"at": <now>, "by": "Claude"}`.
